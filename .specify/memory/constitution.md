@@ -1,6 +1,21 @@
+<!--
+Sync Impact Report
+- Version change: 1.3.0 → 1.4.0 (MINOR: added Google-only authentication / zero-SMTP constraint
+  under Architectural & Technical Constraints and standardized title to Guia de Supermercados)
+- Modified principles: None (all existing Core Principles I–VIII preserved unchanged)
+- Modified sections: Architectural & Technical Constraints (added Google-Only Authentication)
+- Added sections: None
+- Removed sections: None
+- Follow-up TODOs:
+  - Update `specs/002-user-social-profile/spec.md` to remove e-mail/password signup, e-mail
+    verification tokens, and password recovery flows, retaining exclusively Google authentication.
+  - Ensure references to authenticated sessions in downstream specs (`003`–`008`, `010`) rely
+    strictly on Google-authenticated accounts without requiring SMTP e-mail verification.
+  - Rename `docs/system-design.md` to `docs/design-system.md` to match the path referenced in
+    the `UI, Design System & UX Writing` section.
+-->
 
-
-# Guia de Mercado Constitution
+# Guia de Supermercados Constitution
 
 ## Core Principles
 
@@ -127,6 +142,37 @@ fast, responsive, and battery-friendly experiences on real-world devices and var
 - **Performance Budgets**: Surface-level performance and bundle-size budgets MUST be declared and
   verified automatically under mobile throttling; regressions exceeding thresholds MUST block
   release until resolved.
+- **Google-Only End-User Authentication (No SMTP / E-mail Dispatch)**: End-user account creation
+  and sign-in MUST be performed exclusively through **Google authentication**. E-mail/password
+  registration, e-mail verification tokens, password-recovery e-mails, and any dependency on SMTP
+  or transactional e-mail delivery servers MUST NOT be implemented.
+
+## UI, Design System & UX Writing
+
+All user-facing interfaces, design tokens, components, and copywriting MUST strictly adhere to
+`docs/design-system.md` as the single source of truth for visual design and UX writing across the
+application.
+
+- **Mobile-First Interface**: All screens, navigation patterns, and components MUST be designed and
+  implemented mobile-first (baseline 320px–375px / 360px–430px single-hand ergonomics, zero
+  horizontal overflow), expanding to larger viewports exclusively via progressive enhancement
+  (reinforcing Principle IV).
+- **Light Mode Only**: The application MUST operate exclusively in **Light Mode** using the warm,
+  daylight-legible color tokens defined in `docs/design-system.md`. Dark Mode themes, dark-mode
+  toggles, and dark color-scheme overrides MUST NOT be implemented.
+- **Zero English in the User Interface**: Every visible string presented to users—navigation
+  labels, buttons, headings, placeholders, badges, empty states, loading states, and error or
+  success messages—MUST be written in clear, natural Brazilian Portuguese (`pt-BR`). English terms
+  and technical jargon MUST NOT appear anywhere in the user interface, strictly following the
+  mandatory vocabulary and UX writing rules in `docs/design-system.md`.
+- **Typography & Tabular Numerals for Prices**: The application MUST use **Plus Jakarta Sans** as
+  its primary typeface. Every monetary value and price display MUST apply `tabular-nums`
+  (`font-variant-numeric: tabular-nums`) and follow Brazilian currency formatting (`R$ 0,00`) to
+  ensure crisp vertical alignment and effortless price comparison.
+- **Minimum 44px Touch Targets**: Every interactive control—buttons, list items, checkboxes,
+  filters, and icon triggers—MUST maintain a minimum touch target of **44px** (`44x44px` minimum
+  hit area), respecting the light geometric corner radii and component rules defined in
+  `docs/design-system.md` (reinforcing Principle VII).
 
 ## Development Workflow & Quality Gates
 
@@ -160,4 +206,4 @@ Versioning follows Semantic Versioning (`MAJOR.MINOR.PATCH`):
 - **MINOR**: Addition of new principles or sections, or material expansion of governance rules.
 - **PATCH**: Clarifications, wording improvements, or non-semantic editorial fixes.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-24
+**Version**: 1.4.0 | **Ratified**: 2026-12-24 | **Last Amended**: 2026-12-25
