@@ -1,20 +1,24 @@
 import Link from "next/link";
 import { Award, Store, TrendingUp, Users } from "lucide-react";
+import { SignOutButton } from "@/components/auth/SignOutButton";
 
 export default function PerfilPage() {
   return (
     <div className="flex flex-col gap-5">
       <div className="rounded-[var(--radius-lg)] border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-        <div className="flex items-center gap-3.5">
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary-hover">
-            GS
-          </span>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-text">Meu perfil</h1>
-            <p className="text-xs text-text-muted">
-              Perfil público • Supermercados favoritos (0/20)
-            </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary-hover">
+              GS
+            </span>
+            <div>
+              <h1 className="text-xl font-bold tracking-tight text-text">Meu perfil</h1>
+              <p className="text-xs text-text-muted">
+                Perfil público • Supermercados favoritos (0/20)
+              </p>
+            </div>
           </div>
+          <SignOutButton />
         </div>
       </div>
 

@@ -21,7 +21,9 @@ test.describe("Fluxos completos do aplicativo — Ondas 1 a 3", () => {
 
     await page.getByRole("button", { name: /Azeite extravirgem 500ml/i }).click();
     await page.getByRole("button", { name: "Confirmar preço" }).click();
-    await expect(page.getByRole("button", { name: "Desfazer Azeite extravirgem 500ml" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Desfazer Azeite extravirgem 500ml" }),
+    ).toBeVisible();
   });
 
   test("permite avaliar mercado de 1 a 5 estrelas sem comentários e consultar inflação, cupom e docs API", async ({

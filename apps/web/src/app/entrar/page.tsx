@@ -1,24 +1,34 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
+import { mapGoogleAuthErrorToPtBr, sanitizeAuthRedirectPath } from "@guiadesupermercados/social";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { BrandMark } from "@/components/ui/BrandMark";
 
-export default function EntrarPage() {
+function EntrarContent() {
+  const searchParams = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [localError, setLocalError] = useState<string | null>(null);
+
+  const queryError = mapGoogleAuthErrorToPtBr(searchParams.get("erro"));
+  const errorMessage = localError ?? queryError?.message ?? null;
+  const nextPath = sanitizeAuthRedirectPath(searchParams.get("next"));
 
   async function handleGoogleSignIn() {
-    setErrorMessage(null);
+    setLocalError(null);
     const supabase = createSupabaseBrowserClient();
     if (!supabase) {
-      setErrorMessage("Conexão com o serviço de acesso ainda não configurada neste ambiente.");
+      setLocalError(
+        mapGoogleAuthErrorToPtBr("missing_config")?.message ??
+          "Conexão com o serviço de acesso ainda não configurada.",
+      );
       return;
     }
 
     setIsLoading(true);
-    const redirectTo = `${window.location.origin}/auth/callback?next=/listas`;
+    const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`;
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo },
@@ -26,7 +36,10 @@ export default function EntrarPage() {
 
     if (error) {
       setIsLoading(false);
-      setErrorMessage("Não foi possível iniciar o acesso com o Google agora. Tente novamente.");
+      setLocalError(
+        mapGoogleAuthErrorToPtBr("falha")?.message ??
+          "Não foi possível iniciar o acesso com o Google agora. Tente novamente.",
+      );
     }
   }
 
@@ -93,5 +106,13 @@ export default function EntrarPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function EntrarPage() {
+  return (
+    <Suspense fallback={<div className="min-h-dvh bg-bg" />}>
+      <EntrarContent />
+    </Suspense>
   );
 }
