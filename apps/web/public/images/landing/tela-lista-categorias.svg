@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="Tela de lista de compras por categorias">
+  <rect width="360" height="480" rx="16" fill="#F8F6F2" stroke="#E5DFD6" stroke-width="2"/>
+  <rect x="2" y="2" width="356" height="56" rx="14" fill="#FFFFFF"/>
+  <text x="20" y="36" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1F1D1B">Lista da semana</text>
+  <rect x="242" y="18" width="98" height="24" rx="4" fill="#F9EBE8"/>
+  <text x="291" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600" fill="#C2412D">8 itens</text>
+
+  <rect x="16" y="72" width="328" height="70" rx="8" fill="#FFFFFF" stroke="#E5DFD6"/>
+  <text x="30" y="96" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" fill="#665F58">Total estimado no mercado atual</text>
+  <text x="30" y="126" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="22" font-weight="700" fill="#1F1D1B">R$ 148,90</text>
+  <rect x="218" y="94" width="112" height="26" rx="4" fill="#E8F0ED"/>
+  <text x="274" y="111" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" font-weight="600" fill="#2F5D50">- R$ 21,40</text>
+
+  <text x="16" y="168" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#665F58">Sugestões recentes</text>
+  <rect x="16" y="178" width="156" height="34" rx="6" fill="#FFFFFF" stroke="#CFC7BA"/>
+  <text x="94" y="200" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1F1D1B">+ Arroz tipo 1 (5kg)</text>
+  <rect x="182" y="178" width="162" height="34" rx="6" fill="#FFFFFF" stroke="#CFC7BA"/>
+  <text x="263" y="200" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1F1D1B">+ Leite integral (1L)</text>
+
+  <text x="16" y="238" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#665F58">Mercearia &amp; Bebidas</text>
+  <rect x="16" y="248" width="328" height="58" rx="8" fill="#FFFFFF" stroke="#E5DFD6"/>
+  <text x="30" y="274" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1F1D1B">Azeite extravirgem 500ml</text>
+  <text x="30" y="292" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" fill="#2F5D50">Menor preço • Atualizado há 35 min</text>
+  <text x="330" y="282" text-anchor="end" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1F1D1B">R$ 34,90</text>
+
+  <rect x="16" y="314" width="328" height="58" rx="8" fill="#FFFFFF" stroke="#E5DFD6"/>
+  <text x="30" y="340" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" fill="#1F1D1B">Banana prata (kg)</text>
+  <text x="30" y="358" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="11" fill="#665F58">Hortifrúti • Preço por quilo</text>
+  <text x="330" y="348" text-anchor="end" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="700" fill="#1F1D1B">R$ 8,50</text>
+
+  <rect x="16" y="388" width="328" height="44" rx="6" fill="#C2412D"/>
+  <text x="180" y="415" text-anchor="middle" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">Concluir item ao tocar</text>
+</svg>

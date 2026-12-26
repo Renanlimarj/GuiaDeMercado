@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Cores da Marca — Mercado de Bairro (Modo Claro Exclusivo) */
+  --color-primary: #c2412d;
+  --color-primary-hover: #a63322;
+  --color-primary-soft: #f9ebe8;
+
+  --color-secondary: #2f5d50;
+  --color-secondary-soft: #e8f0ed;
+
+  --color-accent: #d97706;
+  --color-accent-soft: #fef3c7;
+
+  /* Neutros (Base quente e legível sob luz do dia) */
+  --color-bg: #f8f6f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #efece6;
+  --color-border: #e5dfd6;
+  --color-border-strong: #cfc7ba;
+
+  --color-text: #1f1d1b;
+  --color-text-muted: #665f58;
+  --color-text-subtle: #8c847b;
+
+  /* Tipografia */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Geometria — Arredondamento Leve */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Sombras discretas */
+  --shadow-card: 0 1px 2px rgba(31, 29, 27, 0.05);
+  --shadow-bar: 0 -2px 8px rgba(31, 29, 27, 0.06);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* OBRIGATÓRIO em todo valor monetário para alinhamento vertical */
+.preco {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}

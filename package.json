@@ -1,0 +1,29 @@
+{
+  "name": "guiadesupermercados",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/web run build",
+    "start": "npm --workspace=apps/web run start",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "lint": "npm --workspace=apps/web run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "npm --workspace=packages/design-tokens run test && npm --workspace=packages/landing-content run test && npm --workspace=packages/catalog run test && npm --workspace=packages/social run test && npm --workspace=packages/shopping-list run test && npm --workspace=packages/ratings run test && npm --workspace=packages/points run test && npm --workspace=packages/inflation-engine run test && npm --workspace=packages/receipt-parser run test && npm --workspace=packages/partner-api run test",
+    "test:integration": "npm --workspace=apps/web run test:integration",
+    "test:e2e": "npm --workspace=apps/web run test:e2e"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
