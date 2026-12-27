@@ -8,6 +8,12 @@ export interface OfflineShoppingListState {
 export type OfflineMutation =
   | {
       readonly clientMutationId: string;
+      readonly type: "add_item";
+      readonly item: ShoppingListItemView;
+      readonly occurredAt: string;
+    }
+  | {
+      readonly clientMutationId: string;
       readonly type: "complete_item";
       readonly itemId: string;
       readonly recordedPriceCents: number | null;
@@ -24,6 +30,29 @@ export function applyOfflineMutation(
   state: OfflineShoppingListState,
   mutation: OfflineMutation,
 ): OfflineShoppingListState {
+  if (mutation.type === "add_item") {
+    const trimmedName = mutation.item.name.trim();
+    if (trimmedName.length < 2 || trimmedName.length > 100) {
+      return state;
+    }
+    const isDuplicateCatalog =
+      mutation.item.itemType === "catalog" &&
+      state.items.some((existing) => existing.id === mutation.item.id);
+    if (isDuplicateCatalog) {
+      return state;
+    }
+    return {
+      ...state,
+      items: [
+        ...state.items,
+        {
+          ...mutation.item,
+          name: trimmedName,
+        },
+      ],
+    };
+  }
+
   return {
     ...state,
     items: state.items.map((item) => {

@@ -70,3 +70,43 @@ export function resolvePricePromptState(
     showUserLastPrice,
   };
 }
+
+export interface NewListItemInput {
+  readonly name: string;
+  readonly category: string;
+  readonly priceBasis?: "per_item" | "per_kg";
+  readonly estimatedPriceCents?: number | null;
+  readonly itemType?: "catalog" | "adhoc";
+  readonly id?: string;
+}
+
+export function validateNewListItem(
+  input: NewListItemInput,
+): { readonly ok: true; readonly item: ShoppingListItemView } | { readonly ok: false; readonly error: string } {
+  const trimmedName = input.name.trim();
+  if (trimmedName.length < 2 || trimmedName.length > 100) {
+    return { ok: false, error: "O nome do item deve ter entre 2 e 100 caracteres." };
+  }
+
+  const trimmedCategory = input.category.trim();
+  if (!trimmedCategory) {
+    return { ok: false, error: "Selecione uma categoria para o item." };
+  }
+
+  return {
+    ok: true,
+    item: {
+      id: input.id ?? `item-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      itemType: input.itemType ?? "adhoc",
+      name: trimmedName,
+      category: trimmedCategory,
+      status: "pending",
+      estimatedPriceCents:
+        input.estimatedPriceCents && input.estimatedPriceCents > 0
+          ? input.estimatedPriceCents
+          : null,
+      recordedPriceCents: null,
+      priceBasis: input.priceBasis ?? "per_item",
+    },
+  };
+}

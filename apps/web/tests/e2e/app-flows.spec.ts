@@ -13,7 +13,7 @@ test.describe("Fluxos completos do aplicativo — Ondas 1 a 3", () => {
     await expect(nav.getByRole("link", { name: "Buscar" })).toBeVisible();
     await expect(nav.getByRole("link", { name: "Perfil" })).toBeVisible();
 
-    await page.getByRole("link", { name: "Nova lista" }).click();
+    await page.getByRole("link", { name: /Compras da semana/i }).click();
     await expect(page.getByText("Registrar visita ao mercado")).toBeVisible();
 
     await page.getByRole("button", { name: /Mercado Bom Preço/i }).click();
@@ -24,6 +24,22 @@ test.describe("Fluxos completos do aplicativo — Ondas 1 a 3", () => {
     await expect(
       page.getByRole("button", { name: "Desfazer Azeite extravirgem 500ml" }),
     ).toBeVisible();
+  });
+
+  test("permite criar nova lista e adicionar novos itens por categoria", async ({ page }) => {
+    await page.goto("/listas");
+    await page.getByRole("link", { name: "Nova lista" }).click();
+
+    await expect(page.getByText("Nenhum item na lista ainda")).toBeVisible();
+
+    await page.getByLabel("Nome do item").fill("Pão francês");
+    await page.getByLabel("Categoria").selectOption("Padaria e Confeitaria");
+    await page.getByLabel("Tipo de preço").selectOption("per_kg");
+    await page.getByLabel("Preço estimado (opcional)").fill("14,90");
+    await page.getByRole("button", { name: "Adicionar à lista" }).click();
+
+    await expect(page.getByRole("heading", { name: "Padaria e Confeitaria" })).toBeVisible();
+    await expect(page.getByText("Pão francês")).toBeVisible();
   });
 
   test("permite avaliar mercado de 1 a 5 estrelas sem comentários e consultar inflação, cupom e docs API", async ({

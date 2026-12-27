@@ -4,6 +4,7 @@ import {
   computeListTotals,
   groupItemsByCategory,
   resolvePricePromptState,
+  validateNewListItem,
 } from "../src/index";
 
 describe("@guiadesupermercados/shopping-list", () => {
@@ -87,5 +88,64 @@ describe("@guiadesupermercados/shopping-list", () => {
     });
     expect(undone.items[0]?.status).toBe("pending");
     expect(undone.items[0]?.recordedPriceCents).toBeNull();
+  });
+
+  it("validates and adds adhoc and catalog items without duplicating catalog items", () => {
+    const invalid = validateNewListItem({ name: "A", category: "Mercearia" });
+    expect(invalid.ok).toBe(false);
+
+    const validAdhoc = validateNewListItem({
+      name: "  Pão francês  ",
+      category: "Padaria e Confeitaria",
+      priceBasis: "per_kg",
+      estimatedPriceCents: 1490,
+      id: "adhoc-1",
+    });
+    expect(validAdhoc.ok).toBe(true);
+    if (!validAdhoc.ok) return;
+
+    const baseList = { listId: "nova", items: [] };
+    const withAdhoc = applyOfflineMutation(baseList, {
+      clientMutationId: "m-add-1",
+      type: "add_item",
+      item: validAdhoc.item,
+      occurredAt: "2026-12-27T10:00:00Z",
+    });
+    expect(withAdhoc.items).toHaveLength(1);
+    expect(withAdhoc.items[0]).toMatchObject({
+      id: "adhoc-1",
+      itemType: "adhoc",
+      name: "Pão francês",
+      category: "Padaria e Confeitaria",
+      priceBasis: "per_kg",
+      estimatedPriceCents: 1490,
+    });
+
+    const catalogItem = {
+      id: "cat-1",
+      itemType: "catalog" as const,
+      name: "Leite integral 1L",
+      category: "Frios e Laticínios",
+      status: "pending" as const,
+      estimatedPriceCents: 550,
+      recordedPriceCents: null,
+      priceBasis: "per_item" as const,
+    };
+
+    const withCatalog = applyOfflineMutation(withAdhoc, {
+      clientMutationId: "m-add-2",
+      type: "add_item",
+      item: catalogItem,
+      occurredAt: "2026-12-27T10:01:00Z",
+    });
+    expect(withCatalog.items).toHaveLength(2);
+
+    const duplicateCatalog = applyOfflineMutation(withCatalog, {
+      clientMutationId: "m-add-3",
+      type: "add_item",
+      item: catalogItem,
+      occurredAt: "2026-12-27T10:02:00Z",
+    });
+    expect(duplicateCatalog.items).toHaveLength(2);
   });
 });

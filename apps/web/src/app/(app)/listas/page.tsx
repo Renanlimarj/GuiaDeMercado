@@ -18,7 +18,7 @@ export default function ListasPage() {
         </div>
 
         <Link
-          href="/listas/semana"
+          href="/listas/nova"
           className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
